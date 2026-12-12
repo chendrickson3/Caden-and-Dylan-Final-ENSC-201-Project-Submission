@@ -1,4 +1,4 @@
-##############################################
+###############################################
 # Programmer: Caden Hendrickson and Dylan Marozzo
 # Class: ENSC 201-03, Fall 2026
 # Final Project
@@ -14,7 +14,7 @@
 # - Crash detection uses acceleration changes rather than absolute orientation.
 # - An active crash alarm repeatedly sends an infrared message until the switch
 #   is moved to the off position.
-##############################################
+###############################################
 
 
 import math                 

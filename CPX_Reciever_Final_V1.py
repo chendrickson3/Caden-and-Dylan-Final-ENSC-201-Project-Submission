@@ -1,4 +1,4 @@
-##############################################
+###############################################
 # Programmer: Caden Hendrickson and Dylan Marozzo
 # Class: ENSC 201-03, Fall 2026
 # Final Project
@@ -18,7 +18,7 @@
 # The system only activates when the IR reading
 # increases enough above the background level.
 #
-##############################################
+###############################################
 
 
 import time                          # Imports time functions for delays and timing
