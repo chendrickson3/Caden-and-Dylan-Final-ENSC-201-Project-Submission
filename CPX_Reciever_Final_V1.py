@@ -1,4 +1,4 @@
-###############################################
+##############################################
 # Programmer: Caden Hendrickson and Dylan Marozzo
 # Class: ENSC 201-03, Fall 2026
 # Final Project
@@ -18,23 +18,24 @@
 # The system only activates when the IR reading
 # increases enough above the background level.
 #
-###############################################
+##############################################
 
 
-import time                          # Imports time functions for delays and timing
-import analogio                      # Imports analog input functions
+import time  
+import analogio                        # Imports time functions for delays and timing
+import pulseio                     # Imports analog input functions
 import board                         # Imports the board's pins
 from adafruit_circuitplayground import cp  # Imports Circuit Playground controls
 
 
-ir_sensor = analogio.AnalogIn(board.IR_PROXIMITY)  # Creates an analog input to read the IR sensor
-
+ir_sensor = pulseio.PulseIn(board.IR_RX, maxlen=200, idle_state=True) 
+ir_sensor.pause()
 
 SWITCH_ON = True                     # Sets the switch position that turns the system on
 
 
-DETECT_DELTA = 5000                  # Minimum increase in IR light needed to detect a signal
-CLEAR_DELTA = 2500                   # IR level that must be reached to stop detecting a signal
+DETECT_DELTA = 4                 # Minimum increase in IR light needed to detect a signal
+CLEAR_DELTA = 2                  # IR level that must be reached to stop detecting a signal
 BASELINE_ADAPTATION = 0.001          # Controls how quickly the background IR reading changes
 TONE_FREQUENCY = 440                 # Sets the frequency of the sound in Hertz
 LED_COLOR = (0, 0, 127)              # Sets the LED color to blue
@@ -42,26 +43,32 @@ LED_COLOR = (0, 0, 127)              # Sets the LED color to blue
 
 SLOW_PULSE_PERIOD = 0.60             # Sets the slowest flashing speed in seconds
 FAST_PULSE_PERIOD = 0.15             # Sets the fastest flashing speed in seconds
-MAX_SIGNAL_DELTA = 20000             # Sets the IR signal strength used for the fastest flashing
-STRENGTH_SAMPLES = 5                 # Number of IR readings used to calculate an average
+MAX_SIGNAL_DELTA = 40           # Sets the IR signal strength used for the fastest flashing
+STRENGTH_SAMPLES = 5 
+SAMPLE_WINDOW = 0.06                # Number of IR readings used to calculate an average
 
 
-def read_ir_strength():              # Reads the IR sensor and calculates the average strength
+def read_ir_strength():
     """
-    Read and average several consecutive IR proximity measurements.
+    Measure the IR pulse strength by counting valid pulses during the sample window.
 
     Returns:
-        float: The mean sensor value over STRENGTH_SAMPLES readings.
+        int: Number of captured IR pulses whose durations are between 200 and
+        3000 microseconds.
     """
 
-    total = 0                        # Creates a variable to store the total sensor readings
+    ir_sensor.clear()                 # Removes any previously captured IR pulses
+    ir_sensor.resume()                # Starts capturing new IR pulses
+    time.sleep(SAMPLE_WINDOW)         # Waits for the configured sample window
+    ir_sensor.pause()                 # Stops capturing IR pulses after the window
 
-    for _ in range(STRENGTH_SAMPLES):  # Repeats the following steps five times
+    valid_pulses = 0                  # Starts the count of valid IR pulses
+    for i in range(len(ir_sensor)):   # Checks each captured IR pulse
+        if 200 <= ir_sensor[i] <= 3000:  # Accepts pulses within the valid duration range
+            valid_pulses += 1         # Increases the count for a valid IR pulse
 
-        total += ir_sensor.value     # Reads the IR sensor and adds the value to the total
-        time.sleep(0.001)            # Waits 0.001 seconds between readings
+    return valid_pulses               # Returns the total number of valid IR pulses
 
-    return total / STRENGTH_SAMPLES  # Divides the total by the number of readings and returns the average IR strength
 
 
 def pulse_period(signal_delta):      # Calculates the pulse speed based on IR signal strength
