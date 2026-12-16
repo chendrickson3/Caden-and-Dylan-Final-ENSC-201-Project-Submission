@@ -1,7 +1,11 @@
 # GuardianIR: CircuitPython Crash Detection and IR Warning System
+
 **Programmers:** Caden Hendrickson and Dylan Marozzo
+
 **Course:** ENSC 201-03 — Programming for Engineers
+
 **Term:** Fall 2026
+
 **Platform:** Adafruit Circuit Playground Express (CPX) using CircuitPython
 
 ---
