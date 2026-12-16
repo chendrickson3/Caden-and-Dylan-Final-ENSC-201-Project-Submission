@@ -9,6 +9,9 @@
 
 ##  Project Overview & Motivation
 
+<img width="975" height="731" alt="image" src="https://github.com/user-attachments/assets/ab2e41c4-b11e-40c5-b6ea-8c170fd0c82b" />
+
+
 **GuardianIR** is a prototype dual-board embedded system designed to demonstrate how technology can improve safety for outdoor enthusiasts who enjoy activities like mountain biking, skiing, and hiking.
 
 * **The Problem:** After an accident in remote or outdoor locations, individuals may be injured, stranded, or unable to call for help.
@@ -81,9 +84,9 @@ The system was physically verified on CPX hardware across normal operations and 
 
 | Test Type | Description | Expected Result | Actual Result |
 | :---: | :--- | :--- | :--- |
-| **Normal** | **Impact Crash**: Apply sudden deceleration (>17.88 m/s²) | Sender flashes orange & sends IR; Receiver flashes blue & beeps | **PASS**: Alarms triggered & synced instantly |
-| **Edge** | **Terrain Severity**: Light bumps vs. rough terrain | Light bumps stay safe (<17.88 m/s²); rough terrain triggers alarm ($\ge$17.88 m/s²) | **PASS**: Light bumps ignored; rough terrain triggered alarm |
-| **Edge** | **Blocked IR Path**: Hand/paper barrier between boards | Barrier blocks 56 kHz IR signal; Receiver turns off alert tone/LEDs | **PASS**: Receiver silenced alerts immediately |
+| **Normal** | With the sender switch on, we roll the car into the wall | check_for_crash() returns True. The sender latches the alarm state, flashes yellow at 0.25s intervals, plays a beeping sound, and turns on the IR signal. | **PASS**: The sender detected the deceleration impact immediately and started flashing yellow lights, playing a beeping noise, and continuously transmitting IR signals. The receiver synchronized with the Sender and started flashing blue  |
+| **Edge** | With the sender switch on, we gently shook the board and tapped it to simulate rough driving. | Light bumps stay safe (<17.88 m/s²); rough terrain triggers alarm ($\ge$17.88 m/s²) | **PASS**: Light bumps were ignored without false alarms, whereas rough terrain exceeded the threshold and triggered the crash alarm. (A fix would be to raise the threshold)|
+| **Edge** | While the Sender is actively broadcasting a crash alarm, place a paper or hand barrier directly between the Sender and Receiver. | Physical obstacles block the IR pulses. The Receiver’s signal delta drops to 0, signal_detect becomes False, and blue lights/tones turn off. | **PASS**: Placing a barrier between the boards blocked the IR signal, causing the receiver to immediately stop flashing and turn off its alert tone |
 
 ---
 
