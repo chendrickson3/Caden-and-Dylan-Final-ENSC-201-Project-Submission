@@ -9,7 +9,7 @@
 
 ##  Project Overview & Motivation
 
-<img width="975" height="731" alt="image" src="https://github.com/user-attachments/assets/ab2e41c4-b11e-40c5-b6ea-8c170fd0c82b" />
+[image]<img width="975" height="731" alt="image" src="https://github.com/user-attachments/assets/ab2e41c4-b11e-40c5-b6ea-8c170fd0c82b" />
 
 
 **GuardianIR** is a prototype dual-board embedded system designed to demonstrate how technology can improve safety for outdoor enthusiasts who enjoy activities like mountain biking, skiing, and hiking.
