@@ -7,7 +7,7 @@
 
 ---
 
-## 📌 Project Overview & Motivation
+##  Project Overview & Motivation
 
 **GuardianIR** is a prototype dual-board embedded system designed to demonstrate how technology can improve safety for outdoor enthusiasts who enjoy activities like mountain biking, skiing, and hiking.
 
@@ -19,7 +19,7 @@
 
 ---
 
-## ⚙️ System Architecture
+##  System Architecture
 
 The project consists of two distinct hardware modules working together:
 
@@ -38,19 +38,19 @@ The project consists of two distinct hardware modules working together:
 
 ---
 
-## 📁 Repository Structure
+##  Repository Structure
 
 ```text
 ├── README.md                 # Project documentation and user guide
-├── receiver.py               # Complete CircuitPython code for the IR Receiver CPX
-├── sender.py                 # Complete CircuitPython code for the Crash Transmitter CPX
+├── CPX_Receiver_Final_V1.py               # Complete CircuitPython code for the IR Receiver CPX
+├── CPX_Sender_Final_V1.py                 # Complete CircuitPython code for the Crash Transmitter CPX
 ├── cpx_structure_charts.png  # Functional software structure chart
-└── Final_Technical_Report.pdf # Comprehensive technical report (Sections 1–5)
+└── Caden and Dylan - Programming final project report # Comprehensive technical report (Sections 1–5)
 ```
 
 ---
 
-## 🛠️ Hardware Requirements
+##  Hardware Requirements
 
 * **2× Adafruit Circuit Playground Express (CPX) Boards**
 * **2× Micro-USB Cables** (data-capable for programming and power)
@@ -65,7 +65,7 @@ The project consists of two distinct hardware modules working together:
 
 ---
 
-## 📚 Required CircuitPython Libraries
+##  Required CircuitPython Libraries
 
 Ensure CircuitPython (v8.x or later) is loaded on both CPX boards. Copy the following modules from the **Adafruit CircuitPython Library Bundle** into the `lib/` directory of each `CIRCUITPY` drive:
 
@@ -75,7 +75,7 @@ Ensure CircuitPython (v8.x or later) is loaded on both CPX boards. Copy the foll
 
 ---
 
-## 🧪 Testing and Verification
+##  Testing and Verification
 
 The system was physically verified on CPX hardware across normal operations and real-world edge cases:
 
@@ -87,7 +87,7 @@ The system was physically verified on CPX hardware across normal operations and 
 
 ---
 
-## ⚠️ Current Limitations & Future Improvements
+##  Current Limitations & Future Improvements
 
 * **Current Limitation:** The physical communication range of the onboard CPX IR LEDs and receiver sensors is restricted to ~1–2 meters under direct line-of-sight.
 * **Future Enhancements:**
@@ -97,7 +97,7 @@ The system was physically verified on CPX hardware across normal operations and 
 
 ---
 
-## 🚀 How to Run the Program
+##  How to Run the Program
 
 1. **Sender Setup:** Copy `sender.py` to Board 1's `CIRCUITPY` drive and rename it to `code.py`. Slide the switch **ON** (red LED turns on).
 2. **Receiver Setup:** Copy `receiver.py` to Board 2's `CIRCUITPY` drive and rename it to `code.py`. Slide the switch **ON** (red LED turns on).
@@ -105,6 +105,6 @@ The system was physically verified on CPX hardware across normal operations and 
 
 ---
 
-## 🏷️ Authors & Acknowledgments
+##  Authors & Acknowledgments
 
 Developed by **Caden Hendrickson** and **Dylan Marozzo** for **ENSC 201-03 (Fall 2026)**. Special thanks to Adafruit and the CircuitPython open-source community for driver libraries.
