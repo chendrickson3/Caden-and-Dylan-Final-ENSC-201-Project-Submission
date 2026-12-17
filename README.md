@@ -111,3 +111,10 @@ The system was physically verified on CPX hardware across normal operations and 
 ##  Authors & Acknowledgments
 
 Developed by **Caden Hendrickson** and **Dylan Marozzo** for **ENSC 201-03 (Fall 2026)**. Special thanks to Adafruit and the CircuitPython open-source community for driver libraries.
+
+
+**Scope of AI Assistance:**
+* **Accelerometer Logic &:** Assisting with the mathematical formulation for 3D dynamic acceleration vector magnitude and Exponential Moving Average (EMA) baseline gravity filtering.
+* **Function Documentation:** Structuring and writing concise function descriptions, docstrings, and code comments for `sender.py` and `receiver.py`.
+* **Grammar & Proofreading:** Cleaning up grammar, refining text clarity, and formatting markdown tables for the final technical report and documentation.
+* **Human Verification & Authorship:** All software logic, mathematical threshold constants, hardware configurations, and test edge cases were reviewed, deployed, and physically verified on the CPX hardware by the project team.
