@@ -72,7 +72,7 @@ The project consists of two distinct hardware modules working together:
 
 Ensure CircuitPython (v8.x or later) is loaded on both CPX boards. Copy the following modules from the **Adafruit CircuitPython Library Bundle** into the `lib/` directory of each `CIRCUITPY` drive:
 
-* `adafruit_circuitplayground/` — High-level hardware abstraction layer (`cp`).
+* `adafruit_circuitplayground` — High-level hardware abstraction layer (`cp`).
 * `adafruit_irremote.mpy` — Infrared signal encoding and packet transmission (`GenericTransmit`).
 * `pulseio` & `board` — Microcontroller core hardware interface packages.
 
